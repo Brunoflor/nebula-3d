@@ -3,185 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nebula 3D · Stampa 3D su misura</title>
-  <meta name="description" content="Nebula 3D: porti un'idea, esce un oggetto unico. Stampa 3D su misura a Napoli con Snapmaker U1, Bambu Lab X2D e Bambu Lab A1.">
+  <title>Nebula 3D, stampa 3D su misura a Napoli</title>
+  <meta name="description" content="Porti un’idea, esce un oggetto unico. Nebula 3D progetta e stampa in 3D pezzi su misura a Napoli, con Snapmaker U1, Bambu Lab X2D e Bambu Lab A1.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="img/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
   <style>
+    /* ---------------------------------------------------------------
+       Token
+       Nero #000 · Luce #fff · Grafite #8c8c8c · Linea #1f1f1f
+       Rame #e8743b e Viola #8e5bff solo come "luci" (anello, LED)
+       Un'unica famiglia, Archivo: Expanded per i titoli, normale per il testo.
+       --------------------------------------------------------------- */
     :root {
-      --bg: #000;
-      --line: rgba(255,255,255,.07);
-      --text: #f2f2f2;
-      --muted: #7d7d7d;
-      --copper: #ff6a1f;
-      --violet: #9b5cff;
-      --gutter: clamp(16px, 5vw, 64px);
+      --nero: #000000;
+      --luce: #ffffff;
+      --grafite: #8c8c8c;
+      --linea: #1f1f1f;
+      --rame: #e8743b;
+      --viola: #8e5bff;
+      --gutter: clamp(16px, 5vw, 72px);
+      --measure: 34rem;
+      /* scala tipografica (rapporto ~1.333) */
+      --t-sm: .875rem;
+      --t-base: 1.0625rem;
+      --t-lg: 1.375rem;
+      --t-xl: clamp(1.75rem, 3.2vw, 2.5rem);
+      --t-xxl: clamp(2.5rem, 6vw, 4.75rem);
+      --t-hero: clamp(2.6rem, 8.4vw, 7.5rem);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
-    .hero, .cta { overflow: hidden; }
+    html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font: 300 16px/1.65 Inter, system-ui, sans-serif;
+      background: var(--nero);
+      color: var(--luce);
+      font-family: Archivo, system-ui, sans-serif;
+      font-size: var(--t-base);
+      font-weight: 350;
+      font-variation-settings: "wdth" 100;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    .wrap { width: min(1200px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
-    .display { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 500; letter-spacing: -.04em; line-height: .98; }
-    .eyebrow { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
-    .dim { color: #4a4a4a; }
+    :focus-visible { outline: 2px solid var(--luce); outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(1200px, 100%); margin: 0 auto; padding-inline: var(--gutter); }
+    .wide { font-stretch: 125%; font-variation-settings: "wdth" 125; }
+    .muted { color: var(--grafite); }
 
     /* ---------- Nav ---------- */
-    .nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: linear-gradient(#000 35%, transparent); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 500; letter-spacing: .3em; font-size: 12px; }
-    .brand img { width: 34px; height: 34px; border-radius: 50%; mix-blend-mode: lighten; }
-    .nav ul { display: flex; gap: 36px; list-style: none; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
-    .nav ul a { transition: color .2s; }
-    .nav ul a:hover { color: var(--text); }
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 15px 28px; border-radius: 999px;
-      font-weight: 400; font-size: 14px; letter-spacing: .03em;
-      transition: box-shadow .3s, background .3s, border-color .3s;
-    }
-    .btn-primary { background: var(--text); color: #000; font-weight: 500; }
-    .btn-primary:hover { box-shadow: 0 0 0 6px rgba(255,255,255,.06), 0 0 60px -10px rgba(255,255,255,.5); }
-    .btn-ghost { border: 1px solid rgba(255,255,255,.14); }
-    .btn-ghost:hover { border-color: rgba(255,255,255,.4); }
-    .btn-sm { padding: 10px 20px; font-size: 13px; }
+    .nav { position: absolute; inset: 0 0 auto; z-index: 5; }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 500; font-variation-settings: "wdth" 125; letter-spacing: .01em; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; mix-blend-mode: lighten; }
+    .nav nav { display: flex; gap: 32px; font-size: var(--t-sm); color: var(--grafite); }
+    .nav nav a:hover { color: var(--luce); }
 
-    /* ---------- Floor (orizzonte luminoso + riflesso) ---------- */
-    .floor { position: relative; height: 1px; width: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35) 50%, transparent); }
-    .floor::after { content: ""; position: absolute; left: 20%; right: 20%; top: -30px; height: 60px; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.06), transparent 70%); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 26px; border-radius: 999px;
+      font-size: var(--t-sm); font-weight: 500; letter-spacing: .01em;
+      background: var(--luce); color: var(--nero);
+      transition: box-shadow .25s;
+    }
+    .btn:hover { box-shadow: 0 0 0 6px rgba(255,255,255,.08); }
+    .btn-line { background: transparent; color: var(--luce); border: 1px solid #3a3a3a; }
+    .btn-line:hover { border-color: var(--luce); box-shadow: none; }
 
     /* ---------- Hero ---------- */
-    .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 120px 0 60px; position: relative; }
-    .stage { position: relative; width: clamp(210px, 28vw, 300px); margin: 0 auto; }
-    .stage .logo { position: relative; aspect-ratio: 1; }
-    .stage .logo img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%; mix-blend-mode: lighten; filter: contrast(1.08) brightness(1.05); }
+    .hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 110px 0 72px; overflow: hidden; text-align: center; }
+    .stage { position: relative; width: clamp(200px, 26vw, 290px); margin: 0 auto; }
+    .logo, .reflection { position: relative; aspect-ratio: 1; }
+    .logo img, .reflection img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%; mix-blend-mode: lighten; }
+    .logo::before {
+      content: ""; position: absolute; inset: -22%; z-index: -1;
+      background: radial-gradient(closest-side, rgba(232,116,59,.14), rgba(142,91,255,.07) 55%, transparent);
+    }
+    .reflection {
+      margin-top: 2px; transform: scaleY(-1); opacity: .26; filter: blur(1.5px); pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, #000, transparent 45%);
+      mask-image: linear-gradient(to top, #000, transparent 45%);
+    }
+    .floor { position: absolute; left: -70%; right: -70%; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); }
 
-    /* Anello orbitale animato: una cometa di luce corre lungo l'anello del logo.
-       La metà "dietro" sta sotto l'immagine (la N la copre), la metà "davanti" sopra. */
+    /* Anello orbitale: due comete di luce sull'anello del logo,
+       metà dietro sotto l'immagine (la N la copre), metà davanti sopra. */
     .orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .orbit.back { z-index: 0; opacity: .35; }
-    .orbit.back .comet-head { stroke: #ffb27a; }
     .orbit.front { z-index: 2; }
     .comet { fill: none; stroke-linecap: round; }
-    .comet-head { stroke: #fff; stroke-width: 2; stroke-dasharray: 3 97; animation: orbit-head 3.4s linear infinite; }
+    .comet-head { stroke: var(--luce); stroke-width: 2; stroke-dasharray: 3 97; animation: orbit-head 3.4s linear infinite; }
+    .orbit.back .comet-head { stroke: #ffb27a; }
     .comet-tail { stroke: #ffb27a; stroke-width: 2.6; stroke-dasharray: 16 84; animation: orbit-tail 3.4s linear infinite; }
-    .comet-trail { stroke: #9b5cff; stroke-width: 3.4; stroke-dasharray: 34 66; opacity: .7; animation: orbit-trail 3.4s linear infinite; }
+    .comet-trail { stroke: var(--viola); stroke-width: 3.4; stroke-dasharray: 34 66; opacity: .7; animation: orbit-trail 3.4s linear infinite; }
     .comet-glow { filter: url(#cometBlur); }
     .ring-trace { fill: none; stroke: rgba(255,255,255,.07); stroke-width: .8; }
-    @keyframes orbit-head  { from { stroke-dashoffset: 0; }  to { stroke-dashoffset: -100; } }
-    @keyframes orbit-tail  { from { stroke-dashoffset: 13; } to { stroke-dashoffset: -87; } }
-    @keyframes orbit-trail { from { stroke-dashoffset: 31; } to { stroke-dashoffset: -69; } }
-    /* seconda cometa sfasata di mezzo giro, più tenue */
     .comet-b { animation-delay: -1.7s; }
     .comet-b.comet-head { opacity: .55; }
     .comet-b.comet-tail, .comet-b.comet-trail { opacity: .35; }
-    .stage .logo::before {
-      content: ""; position: absolute; inset: -20%; z-index: -1;
-      background: radial-gradient(closest-side, rgba(255,106,31,.16), rgba(155,92,255,.08) 55%, transparent);
-      animation: breathe 6s ease-in-out infinite;
+    @keyframes orbit-head  { from { stroke-dashoffset: 0; }  to { stroke-dashoffset: -100; } }
+    @keyframes orbit-tail  { from { stroke-dashoffset: 13; } to { stroke-dashoffset: -87; } }
+    @keyframes orbit-trail { from { stroke-dashoffset: 31; } to { stroke-dashoffset: -69; } }
+
+    .hero-copy { position: relative; margin-top: -16%; }
+    /* Il titolo è fatto a strati, come una stampa FDM, e prende luce dall'alto */
+    .layered {
+      font-size: var(--t-hero); font-weight: 600; line-height: .96; letter-spacing: -.02em;
+      font-variation-settings: "wdth" 125;
+      background: linear-gradient(to bottom, #fff 0%, #fff 22%, #6e6e6e 50%, #000 100%);
+      background-size: 100% 200%; background-position: 0 0;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 .034em, rgba(0,0,0,.18) .034em .046em);
+      mask-image: repeating-linear-gradient(to bottom, #000 0 .034em, rgba(0,0,0,.18) .034em .046em);
     }
-    .stage .reflection {
-      aspect-ratio: 1; margin-top: 2px; transform: scaleY(-1); opacity: .28; filter: blur(1.5px);
-      -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 45%);
-      mask-image: linear-gradient(to top, #000 0%, transparent 45%);
-      pointer-events: none;
+    .hero .lead { max-width: 30rem; margin: 30px auto 38px; color: var(--grafite); font-size: clamp(1rem, 1.4vw, 1.125rem); }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Unico momento orchestrato: all'apertura si accende il pavimento,
+       il logo emerge dal buio e gli strati del titolo si illuminano. */
+    @media (prefers-reduced-motion: no-preference) {
+      .floor { animation: floor-on 1.2s cubic-bezier(.2,.7,.2,1) both; }
+      .logo img, .reflection img { animation: lights-on 1.6s ease .5s both; }
+      .orbit { animation: fade-in 1s ease 1.4s both; }
+      .layered { animation: layers-on 1.8s cubic-bezier(.3,.6,.2,1) 1s both; }
+      .hero .lead, .hero .actions { animation: fade-in 1s ease 2s both; }
     }
-    .stage .reflection { position: relative; }
-    .stage .reflection img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%; mix-blend-mode: lighten; }
-    .stage .floor { position: absolute; left: -60%; right: -60%; width: auto; top: calc(100% / 2); }
-    .hero-copy { margin-top: -18%; position: relative; }
-    @keyframes breathe { 50% { opacity: .55; transform: scale(.96); } }
-    .hero h1 { font-size: clamp(46px, 8.5vw, 116px); margin-top: 22px; }
-    .hero p.lead { max-width: 500px; margin: 28px auto 40px; color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); }
-    .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    @keyframes floor-on { from { transform: scaleX(0); opacity: 0; } }
+    @keyframes lights-on { from { filter: brightness(0); } 60% { filter: brightness(1.25); } to { filter: brightness(1); } }
+    @keyframes layers-on { from { background-position: 0 100%; } }
+    @keyframes fade-in { from { opacity: 0; } }
 
-    /* ---------- Sections ---------- */
-    section { padding: clamp(90px, 13vw, 170px) 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 72px; flex-wrap: wrap; }
-    .section-head h2 { font-size: clamp(36px, 5.8vw, 76px); max-width: 13ch; margin-top: 18px; }
-    .section-head p { max-width: 360px; color: var(--muted); }
+    /* ---------- Sezioni ---------- */
+    .block { padding-block: clamp(96px, 13vw, 176px); }
+    .block h2 { font-size: var(--t-xxl); font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variation-settings: "wdth" 125; max-width: 14ch; }
+    .block .intro { max-width: var(--measure); margin-top: 24px; color: var(--grafite); }
 
-    /* Steps */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .step { padding: 36px 28px 0 0; border-top: 1px solid var(--line); position: relative; }
-    .step::before { content: ""; position: absolute; top: -1px; left: 0; width: 40px; height: 1px; background: var(--text); box-shadow: 0 0 12px rgba(255,255,255,.8); }
-    .step .n { font-family: "Space Grotesk"; font-size: 13px; color: var(--muted); letter-spacing: .1em; }
-    .step h3 { font-family: "Space Grotesk"; font-size: 24px; font-weight: 400; margin: 56px 0 10px; letter-spacing: -.02em; }
-    .step p { color: var(--muted); font-size: 15px; padding-right: 8px; }
+    /* Come funziona: è davvero una sequenza, quindi numerata */
+    .steps { list-style: none; counter-reset: step; margin-top: 72px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+    .steps li { counter-increment: step; border-top: 1px solid var(--linea); padding-top: 22px; }
+    .steps li::before { content: counter(step); display: block; font-size: var(--t-sm); color: var(--grafite); font-variant-numeric: tabular-nums; }
+    .steps h3 { font-size: var(--t-lg); font-weight: 500; line-height: 1.2; margin: 44px 0 10px; }
+    .steps p { color: var(--grafite); font-size: .9375rem; max-width: 26ch; }
 
-    /* Machines */
-    .machine { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(24px, 6vw, 96px); padding: 40px 0; }
-    .machine + .machine { border-top: 1px solid var(--line); }
+    /* Laboratorio */
+    .lab-list { margin-top: 56px; }
+    .machine { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(24px, 6vw, 96px); padding-block: 48px; }
+    .machine + .machine { border-top: 1px solid var(--linea); }
     .machine:nth-child(even) .art { order: 2; }
-    .machine .art svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .machine .brandline { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); }
-    .machine h3 { font-family: "Space Grotesk"; font-weight: 500; font-size: clamp(56px, 8vw, 104px); letter-spacing: -.05em; line-height: 1; margin: 10px 0 20px; }
-    .machine p { color: var(--muted); max-width: 400px; }
-    .specs { list-style: none; margin-top: 28px; display: grid; gap: 0; max-width: 400px; }
-    .specs li { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
-    .specs li span:first-child { color: var(--muted); }
+    .machine svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .machine .maker { color: var(--grafite); font-size: var(--t-sm); }
+    .machine h3 { font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variation-settings: "wdth" 125; margin: 6px 0 22px; }
+    .machine p { color: var(--grafite); max-width: 26rem; }
+    .machine dl { margin-top: 28px; max-width: 26rem; }
+    .machine dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--linea); font-size: var(--t-sm); }
+    .machine dt { color: var(--grafite); }
+    .machine dd { text-align: right; }
     .rim { stroke: url(#rimGrad); fill: none; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
     .rim-soft { stroke: rgba(255,255,255,.12); fill: none; stroke-width: 1; }
     .body { fill: url(#bodyGrad); }
-    .lamp-c { fill: var(--copper); }
-    .lamp-v { fill: var(--violet); }
-    .lamp-w { fill: #fff; }
-    .pulse { animation: pulse 3.2s ease-in-out infinite; }
-    @keyframes pulse { 50% { opacity: .35; } }
+    .lamp-c { fill: var(--rame); }
+    .lamp-v { fill: var(--viola); }
+    .lamp-w { fill: var(--luce); }
 
-    /* Materials */
-    .marquee { padding: 34px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-    .marquee-track { display: flex; gap: 64px; width: max-content; animation: slide 45s linear infinite; }
-    .marquee span { font-family: "Space Grotesk"; font-size: clamp(26px, 3.6vw, 44px); font-weight: 400; color: #262626; white-space: nowrap; letter-spacing: -.02em; }
-    .marquee span:nth-child(3n+1) { color: #d9d9d9; }
-    @keyframes slide { to { transform: translateX(-50%); } }
+    /* Contatti */
+    .contact { text-align: center; overflow: hidden; }
+    .contact .stage { width: 92px; margin-bottom: -26px; }
+    .contact h2 { margin: 0 auto; max-width: 12ch; }
+    .contact .intro { margin: 24px auto 40px; max-width: 26rem; }
 
-    /* CTA */
-    .cta { text-align: center; }
-    .cta .mini { width: 96px; margin: 0 auto 48px; }
-    .cta h2 { font-size: clamp(44px, 8vw, 108px); }
-    .cta p { color: var(--muted); margin: 26px auto 42px; max-width: 420px; }
-
-    footer { padding: 32px 0 40px; color: var(--muted); font-size: 12px; letter-spacing: .06em; }
+    footer { border-top: 1px solid var(--linea); padding: 28px 0 36px; color: var(--grafite); font-size: var(--t-sm); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 1.1s ease, transform 1.1s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    .light-up .rim, .light-up .lamp { opacity: 0; transition: opacity 1.4s ease .2s; }
-    .light-up.in .rim, .light-up.in .lamp { opacity: 1; }
+    footer a:hover { color: var(--luce); }
 
     @media (max-width: 900px) {
-      .nav ul { display: none; }
-      .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+      .nav nav { display: none; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
       .machine { grid-template-columns: 1fr; }
       .machine:nth-child(even) .art { order: 0; }
     }
     @media (max-width: 520px) {
       .steps { grid-template-columns: 1fr; }
-      .step h3 { margin-top: 24px; }
-      .brand span { display: none; }
+      .steps h3 { margin-top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal, .light-up .rim, .light-up .lamp { opacity: 1 !important; transform: none !important; }
+      .comet { animation: none; }
+      .comet-b { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Definizioni condivise per le silhouette illuminate -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="rimGrad" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="200">
@@ -221,232 +234,196 @@
 
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Nebula 3D, torna su">
-        <img src="img/logo.jpg" alt="">
-        <span>NEBULA 3D</span>
-      </a>
-      <ul>
-        <li><a href="#servizio">Servizio</a></li>
-        <li><a href="#laboratorio">Laboratorio</a></li>
-        <li><a href="#contatti">Contatti</a></li>
-      </ul>
-      <a class="btn btn-primary btn-sm" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Scrivici</a>
+      <a class="brand" href="#top"><img src="img/logo.jpg" alt="">Nebula 3D</a>
+      <nav aria-label="Sezioni">
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#laboratorio">Laboratorio</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
-      <div class="stage" aria-hidden="true">
-        <div class="logo"><img src="img/logo.jpg" alt=""></div>
-        <div class="floor"></div>
-        <div class="reflection"><img src="img/logo.jpg" alt=""></div>
-      </div>
-      <div class="wrap hero-copy">
-        <p class="eyebrow">Stampa 3D su misura · Napoli</p>
-        <h1 class="display">Dall'idea<br><span class="dim">all'oggetto.</span></h1>
-        <p class="lead">Porti uno schizzo, una foto o solo un'idea. La progettiamo con te e la stampiamo in 3D: un pezzo unico, fatto su misura.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Raccontaci la tua idea</a>
-          <a class="btn btn-ghost" href="#servizio">Come funziona</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Servizio -->
-    <section id="servizio">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Il servizio</p>
-            <h2 class="display">Quattro passi. <span class="dim">Zero esperienza richiesta.</span></h2>
-          </div>
-          <p>Non serve saper modellare in 3D. Parli direttamente con i fondatori e segui il progetto dall'inizio alla consegna.</p>
-        </div>
-        <div class="steps">
-          <div class="step reveal"><span class="n">01</span><h3>L'idea</h3><p>Uno schizzo, una foto, un riferimento o una descrizione: si parte da quello che hai.</p></div>
-          <div class="step reveal"><span class="n">02</span><h3>Il confronto</h3><p>Ne parliamo uno a uno e definiamo misure, materiali e dettagli.</p></div>
-          <div class="step reveal"><span class="n">03</span><h3>Il progetto</h3><p>Modelliamo il pezzo intorno a te, finché non è esattamente come lo vuoi.</p></div>
-          <div class="step reveal"><span class="n">04</span><h3>La stampa</h3><p>Lo stampiamo, lo rifiniamo e te lo consegniamo pronto.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-label="Materiali e lavorazioni">
-      <div class="marquee-track">
-        <span>PLA</span><span>PETG</span><span>TPU</span><span>ABS</span><span>ASA</span><span>Multicolore</span><span>Prototipi</span><span>Pezzi unici</span><span>Piccole serie</span>
-        <span aria-hidden="true">PLA</span><span aria-hidden="true">PETG</span><span aria-hidden="true">TPU</span><span aria-hidden="true">ABS</span><span aria-hidden="true">ASA</span><span aria-hidden="true">Multicolore</span><span aria-hidden="true">Prototipi</span><span aria-hidden="true">Pezzi unici</span><span aria-hidden="true">Piccole serie</span>
-      </div>
-    </div>
-
-    <!-- Laboratorio -->
-    <section id="laboratorio">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Il laboratorio</p>
-            <h2 class="display">Tre macchine. <span class="dim">Un solo standard.</span></h2>
-          </div>
-          <p>Ogni progetto va sulla stampante giusta: colori, materiali e precisione scelti in base al pezzo.</p>
-        </div>
-
-        <!-- Snapmaker U1 -->
-        <article class="machine">
-          <div class="art reveal light-up">
-            <svg viewBox="0 0 400 320" role="img" aria-label="Silhouette della Snapmaker U1">
-              <g id="u1">
-                <rect class="body" x="110" y="40" width="180" height="170" rx="8"/>
-                <g filter="url(#bloom)">
-                  <rect class="rim" x="110" y="40" width="180" height="170" rx="8"/>
-                  <path class="rim" d="M122 62 H278"/>
-                  <path class="rim" d="M122 62 V196 M278 62 V196"/>
-                  <!-- quattro teste parcheggiate -->
-                  <rect class="rim" x="132" y="70" width="22" height="18" rx="3"/>
-                  <rect class="rim" x="162" y="70" width="22" height="18" rx="3"/>
-                  <rect class="rim" x="216" y="70" width="22" height="18" rx="3"/>
-                  <rect class="rim" x="246" y="70" width="22" height="18" rx="3"/>
-                  <!-- testa attiva -->
-                  <path class="rim" d="M122 112 H278"/>
-                  <rect class="rim" x="188" y="104" width="26" height="24" rx="3"/>
-                  <path class="rim" d="M201 128 v6"/>
-                  <!-- oggetto in stampa e piatto -->
-                  <path class="rim" d="M176 186 h50 M180 180 h42 M184 174 h34 M188 168 h26"/>
-                  <path class="rim" d="M132 192 H268"/>
-                </g>
-                <g class="lamp" filter="url(#lampGlow)">
-                  <circle class="lamp-c pulse" cx="201" cy="136" r="2.2"/>
-                  <rect class="lamp-c" x="137" y="83" width="12" height="1.6" rx=".8"/>
-                  <rect class="lamp-v" x="167" y="83" width="12" height="1.6" rx=".8"/>
-                  <rect class="lamp-w" x="221" y="83" width="12" height="1.6" rx=".8"/>
-                  <rect class="lamp-c" x="251" y="83" width="12" height="1.6" rx=".8"/>
-                </g>
-              </g>
-              <line x1="20" y1="211" x2="380" y2="211" stroke="url(#floorGrad)"/>
-              <use href="#u1" transform="translate(0 422) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
-            </svg>
-          </div>
-          <div class="reveal">
-            <span class="brandline">Snapmaker</span>
-            <h3>U1</h3>
-            <p>Toolchanger a quattro teste: cambia filamento in un attimo, per pezzi multicolore e multimateriale con pochissimi scarti.</p>
-            <ul class="specs">
-              <li><span>Teste</span><span>4, a cambio automatico</span></li>
-              <li><span>Ideale per</span><span>Multicolore, multimateriale</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Bambu Lab X2D -->
-        <article class="machine">
-          <div class="art reveal light-up">
-            <svg viewBox="0 0 400 320" role="img" aria-label="Silhouette della Bambu Lab X2D">
-              <g id="x2d">
-                <rect class="body" x="100" y="34" width="200" height="176" rx="14"/>
-                <g filter="url(#bloom)">
-                  <rect class="rim" x="100" y="34" width="200" height="176" rx="14"/>
-                  <!-- porta in vetro -->
-                  <rect class="rim" x="116" y="52" width="168" height="122" rx="6"/>
-                  <path class="rim-soft" d="M140 60 L124 110 M170 60 L140 150"/>
-                  <!-- doppio ugello -->
-                  <path class="rim" d="M124 84 H276"/>
-                  <rect class="rim" x="182" y="76" width="36" height="26" rx="4"/>
-                  <path class="rim" d="M193 102 v6 M207 102 v6"/>
-                  <!-- pezzo tecnico -->
-                  <path class="rim" d="M170 160 h60 v-14 h-16 v-12 h-28 v12 h-16 z"/>
-                  <!-- base e display -->
-                  <path class="rim" d="M116 190 H284"/>
-                  <rect class="rim" x="126" y="182" width="26" height="12" rx="2"/>
-                </g>
-                <g class="lamp" filter="url(#lampGlow)">
-                  <rect class="lamp-w" x="140" y="56" width="120" height="1.4" rx=".7" opacity=".9"/>
-                  <circle class="lamp-v pulse" cx="193" cy="110" r="2"/>
-                  <circle class="lamp-c pulse" cx="207" cy="110" r="2" style="animation-delay:1.6s"/>
-                  <rect class="lamp-v" x="130" y="186" width="18" height="4" rx="1"/>
-                </g>
-              </g>
-              <line x1="20" y1="211" x2="380" y2="211" stroke="url(#floorGrad)"/>
-              <use href="#x2d" transform="translate(0 422) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
-            </svg>
-          </div>
-          <div class="reveal">
-            <span class="brandline">Bambu Lab</span>
-            <h3>X2D</h3>
-            <p>Camera chiusa e doppio ugello: la scelta per materiali tecnici, pezzi funzionali e finiture di precisione.</p>
-            <ul class="specs">
-              <li><span>Struttura</span><span>Camera chiusa</span></li>
-              <li><span>Ideale per</span><span>Materiali tecnici, precisione</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Bambu Lab A1 -->
-        <article class="machine">
-          <div class="art reveal light-up">
-            <svg viewBox="0 0 400 320" role="img" aria-label="Silhouette della Bambu Lab A1">
-              <g id="a1">
-                <g filter="url(#bloom)">
-                  <!-- montante e braccio -->
-                  <rect class="rim" x="262" y="40" width="16" height="150" rx="3"/>
-                  <path class="rim" d="M120 98 H262"/>
-                  <path class="rim" d="M120 108 H262"/>
-                  <!-- testa -->
-                  <rect class="rim" x="160" y="86" width="30" height="34" rx="4"/>
-                  <path class="rim" d="M175 120 v7"/>
-                  <!-- bobina -->
-                  <circle class="rim" cx="300" cy="62" r="20"/>
-                  <circle class="rim-soft" cx="300" cy="62" r="7"/>
-                  <!-- piatto e base -->
-                  <path class="rim" d="M130 176 H240"/>
-                  <path class="rim" d="M156 168 h40 M160 162 h32 M164 156 h24"/>
-                  <rect class="rim" x="110" y="184" width="186" height="20" rx="5"/>
-                </g>
-                <g class="lamp" filter="url(#lampGlow)">
-                  <circle class="lamp-c pulse" cx="175" cy="129" r="2.2"/>
-                  <rect class="lamp-w" x="118" y="192" width="22" height="2" rx="1"/>
-                  <rect class="lamp-c" x="287" y="40" width="26" height="1.4" rx=".7" opacity=".8"/>
-                </g>
-              </g>
-              <line x1="20" y1="205" x2="380" y2="205" stroke="url(#floorGrad)"/>
-              <use href="#a1" transform="translate(0 410) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
-            </svg>
-          </div>
-          <div class="reveal">
-            <span class="brandline">Bambu Lab</span>
-            <h3>A1</h3>
-            <p>Veloce e affidabile: perfetta per prototipi, test di forma e piccole serie in tempi brevi.</p>
-            <ul class="specs">
-              <li><span>Struttura</span><span>Aperta, piatto mobile</span></li>
-              <li><span>Ideale per</span><span>Prototipi, piccole serie</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta" id="contatti">
-      <div class="wrap reveal">
-        <div class="stage mini" aria-hidden="true">
+      <div>
+        <div class="stage" aria-hidden="true">
           <div class="logo"><img src="img/logo.jpg" alt=""></div>
           <div class="floor"></div>
-          <div class="reflection"><img src="img/logo.jpg" alt=""></div>
+          <div class="reflection"></div>
         </div>
-        <h2 class="display" style="margin-top:-30px">Hai un'idea?<br><span class="dim">Diamole forma.</span></h2>
-        <p>Scrivici su Instagram con una foto o due righe di descrizione: ti rispondiamo noi, direttamente.</p>
-        <a class="btn btn-primary" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">@nebula3dlab</a>
+        <div class="wrap hero-copy">
+          <h1 class="layered">Dall’idea<br>all’oggetto</h1>
+          <p class="lead">Porti uno schizzo, una foto o solo un’idea. A Napoli la progettiamo insieme a te e la stampiamo in 3D, in un pezzo unico.</p>
+          <div class="actions">
+            <a class="btn" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Scrivici su Instagram</a>
+            <a class="btn btn-line" href="#come-funziona">Come funziona</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="come-funziona">
+      <div class="wrap">
+        <h2>Non serve saper modellare</h2>
+        <p class="intro">Parli direttamente con i fondatori e segui il progetto dall’inizio alla consegna.</p>
+        <ol class="steps">
+          <li><h3>Ci mandi l’idea</h3><p>Uno schizzo, una foto, un riferimento o due righe di descrizione.</p></li>
+          <li><h3>Ne parliamo</h3><p>Uno a uno, definiamo misure, materiale e colori.</p></li>
+          <li><h3>Lo modelliamo</h3><p>Disegniamo il pezzo in 3D e lo sistemiamo finché non è come lo vuoi.</p></li>
+          <li><h3>Lo stampiamo</h3><p>Stampa, rifinitura e consegna del pezzo pronto.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="laboratorio">
+      <div class="wrap">
+        <h2>Tre stampanti, ognuna per un lavoro</h2>
+        <p class="intro">Scegliamo la macchina in base al pezzo: quanti colori servono, che materiale, quanta precisione.</p>
+
+        <div class="lab-list">
+          <article class="machine">
+            <div class="art">
+              <svg viewBox="0 0 400 320" role="img" aria-label="Disegno della Snapmaker U1">
+                <g id="u1">
+                  <rect class="body" x="110" y="40" width="180" height="170" rx="8"/>
+                  <g filter="url(#bloom)">
+                    <rect class="rim" x="110" y="40" width="180" height="170" rx="8"/>
+                    <path class="rim" d="M122 62 H278"/>
+                    <path class="rim" d="M122 62 V196 M278 62 V196"/>
+                    <rect class="rim" x="132" y="70" width="22" height="18" rx="3"/>
+                    <rect class="rim" x="162" y="70" width="22" height="18" rx="3"/>
+                    <rect class="rim" x="216" y="70" width="22" height="18" rx="3"/>
+                    <rect class="rim" x="246" y="70" width="22" height="18" rx="3"/>
+                    <path class="rim" d="M122 112 H278"/>
+                    <rect class="rim" x="188" y="104" width="26" height="24" rx="3"/>
+                    <path class="rim" d="M201 128 v6"/>
+                    <path class="rim" d="M176 186 h50 M180 180 h42 M184 174 h34 M188 168 h26"/>
+                    <path class="rim" d="M132 192 H268"/>
+                  </g>
+                  <g filter="url(#lampGlow)">
+                    <circle class="lamp-c" cx="201" cy="136" r="2.2"/>
+                    <rect class="lamp-c" x="137" y="83" width="12" height="1.6" rx=".8"/>
+                    <rect class="lamp-v" x="167" y="83" width="12" height="1.6" rx=".8"/>
+                    <rect class="lamp-w" x="221" y="83" width="12" height="1.6" rx=".8"/>
+                    <rect class="lamp-c" x="251" y="83" width="12" height="1.6" rx=".8"/>
+                  </g>
+                </g>
+                <line x1="20" y1="211" x2="380" y2="211" stroke="url(#floorGrad)"/>
+                <use href="#u1" transform="translate(0 422) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="maker">Snapmaker</span>
+              <h3>U1</h3>
+              <p>Quattro teste che si scambiano da sole: stampa più colori e più materiali nello stesso pezzo, con pochissimo scarto.</p>
+              <dl>
+                <div><dt>Teste</dt><dd>4, a cambio automatico</dd></div>
+                <div><dt>La usiamo per</dt><dd>Pezzi multicolore e multimateriale</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="machine">
+            <div class="art">
+              <svg viewBox="0 0 400 320" role="img" aria-label="Disegno della Bambu Lab X2D">
+                <g id="x2d">
+                  <rect class="body" x="100" y="34" width="200" height="176" rx="14"/>
+                  <g filter="url(#bloom)">
+                    <rect class="rim" x="100" y="34" width="200" height="176" rx="14"/>
+                    <rect class="rim" x="116" y="52" width="168" height="122" rx="6"/>
+                    <path class="rim-soft" d="M140 60 L124 110 M170 60 L140 150"/>
+                    <path class="rim" d="M124 84 H276"/>
+                    <rect class="rim" x="182" y="76" width="36" height="26" rx="4"/>
+                    <path class="rim" d="M193 102 v6 M207 102 v6"/>
+                    <path class="rim" d="M170 160 h60 v-14 h-16 v-12 h-28 v12 h-16 z"/>
+                    <path class="rim" d="M116 190 H284"/>
+                    <rect class="rim" x="126" y="182" width="26" height="12" rx="2"/>
+                  </g>
+                  <g filter="url(#lampGlow)">
+                    <rect class="lamp-w" x="140" y="56" width="120" height="1.4" rx=".7" opacity=".9"/>
+                    <circle class="lamp-v" cx="193" cy="110" r="2"/>
+                    <circle class="lamp-c" cx="207" cy="110" r="2"/>
+                    <rect class="lamp-v" x="130" y="186" width="18" height="4" rx="1"/>
+                  </g>
+                </g>
+                <line x1="20" y1="211" x2="380" y2="211" stroke="url(#floorGrad)"/>
+                <use href="#x2d" transform="translate(0 422) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="maker">Bambu Lab</span>
+              <h3>X2D</h3>
+              <p>Camera chiusa e doppio ugello: materiali tecnici, pezzi che devono funzionare e dettagli precisi.</p>
+              <dl>
+                <div><dt>Struttura</dt><dd>Camera chiusa</dd></div>
+                <div><dt>La usiamo per</dt><dd>Pezzi tecnici e di precisione</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="machine">
+            <div class="art">
+              <svg viewBox="0 0 400 320" role="img" aria-label="Disegno della Bambu Lab A1">
+                <g id="a1">
+                  <g filter="url(#bloom)">
+                    <rect class="rim" x="262" y="40" width="16" height="150" rx="3"/>
+                    <path class="rim" d="M120 98 H262"/>
+                    <path class="rim" d="M120 108 H262"/>
+                    <rect class="rim" x="160" y="86" width="30" height="34" rx="4"/>
+                    <path class="rim" d="M175 120 v7"/>
+                    <circle class="rim" cx="300" cy="62" r="20"/>
+                    <circle class="rim-soft" cx="300" cy="62" r="7"/>
+                    <path class="rim" d="M130 176 H240"/>
+                    <path class="rim" d="M156 168 h40 M160 162 h32 M164 156 h24"/>
+                    <rect class="rim" x="110" y="184" width="186" height="20" rx="5"/>
+                  </g>
+                  <g filter="url(#lampGlow)">
+                    <circle class="lamp-c" cx="175" cy="129" r="2.2"/>
+                    <rect class="lamp-w" x="118" y="192" width="22" height="2" rx="1"/>
+                    <rect class="lamp-c" x="287" y="40" width="26" height="1.4" rx=".7" opacity=".8"/>
+                  </g>
+                </g>
+                <line x1="20" y1="205" x2="380" y2="205" stroke="url(#floorGrad)"/>
+                <use href="#a1" transform="translate(0 410) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="maker">Bambu Lab</span>
+              <h3>A1</h3>
+              <p>Veloce e affidabile: prototipi, prove di forma e piccole serie in tempi brevi.</p>
+              <dl>
+                <div><dt>Struttura</dt><dd>Aperta, piatto mobile</dd></div>
+                <div><dt>La usiamo per</dt><dd>Prototipi e piccole serie</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contact" id="contatti">
+      <div class="wrap">
+        <div class="stage" aria-hidden="true">
+          <div class="logo"><img src="img/logo.jpg" alt=""></div>
+          <div class="floor"></div>
+          <div class="reflection"></div>
+        </div>
+        <h2>Hai un’idea? Mandacela</h2>
+        <p class="intro">Una foto o due righe di descrizione bastano per partire. Ti rispondiamo noi, direttamente.</p>
+        <a class="btn" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Scrivici su Instagram</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Nebula 3D · Napoli</span>
-      <a href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Instagram</a>
+      <span>Nebula 3D, Napoli</span>
+      <a href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Instagram @nebula3dlab</a>
     </div>
   </footer>
 
   <script>
-    // Anello orbitale: stessa ellisse dell'anello nel logo (centro 75,76 · inclinazione -13°),
+    // Anello orbitale: stessa ellisse dell'anello nel logo (centro 75,76, inclinazione -13°),
     // divisa in metà dietro (sotto l'immagine) e metà davanti (sopra).
     const E = 'pathLength="100" cx="75" cy="76" rx="55" ry="12.5"';
     const comets = `
@@ -463,16 +440,6 @@
       logo.insertAdjacentHTML('afterbegin', orbit('back'));
       logo.insertAdjacentHTML('beforeend', orbit('front'));
       stage.querySelector('.reflection').innerHTML = logo.innerHTML;
-    });
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.reveal').forEach((el) => {
-      if (el.parentElement.classList.contains('steps')) {
-        el.style.transitionDelay = `${[...el.parentElement.children].indexOf(el) * 110}ms`;
-      }
-      io.observe(el);
     });
   </script>
 </body>

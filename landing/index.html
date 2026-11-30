@@ -6,10 +6,11 @@
   <title>Nebula 3D, stampa 3D su misura a Napoli</title>
   <meta name="description" content="Porti un’idea, esce un oggetto unico. Nebula 3D progetta e stampa in 3D pezzi su misura a Napoli, con Snapmaker U1, Bambu Lab X2D e Bambu Lab A1.">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" href="img/logo.jpg">
+  <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+  <script defer src="https://www.ship-or-die.com/hackathon/verify.js" data-site="77d6b90990a1964ba735bb92a382d3959680691a"></script>
   <style>
     /* ---------------------------------------------------------------
        Token
@@ -222,8 +223,8 @@
       </filter>
       <filter id="cometBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
       <!-- in coordinate dell'anello (già ruotato): sopra l'asse = dietro, sotto = davanti -->
-      <clipPath id="ringBack" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="250" height="126"/></clipPath>
-      <clipPath id="ringFront" clipPathUnits="userSpaceOnUse"><rect x="-50" y="76" width="250" height="150"/></clipPath>
+      <clipPath id="ringBack" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="250" height="125"/></clipPath>
+      <clipPath id="ringFront" clipPathUnits="userSpaceOnUse"><rect x="-50" y="75" width="250" height="150"/></clipPath>
       <linearGradient id="floorGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="380" y2="0">
         <stop offset="0" stop-color="#fff" stop-opacity="0"/>
         <stop offset=".5" stop-color="#fff" stop-opacity=".35"/>
@@ -234,7 +235,7 @@
 
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="#top"><img src="img/logo.jpg" alt="">Nebula 3D</a>
+      <a class="brand" href="#top"><img src="img/logo.png" alt="">Nebula 3D</a>
       <nav aria-label="Sezioni">
         <a href="#come-funziona">Come funziona</a>
         <a href="#laboratorio">Laboratorio</a>
@@ -247,7 +248,7 @@
     <section class="hero">
       <div>
         <div class="stage" aria-hidden="true">
-          <div class="logo"><img src="img/logo.jpg" alt=""></div>
+          <div class="logo"><img src="img/logo.png" alt=""></div>
           <div class="floor"></div>
           <div class="reflection"></div>
         </div>
@@ -404,7 +405,7 @@
     <section class="block contact" id="contatti">
       <div class="wrap">
         <div class="stage" aria-hidden="true">
-          <div class="logo"><img src="img/logo.jpg" alt=""></div>
+          <div class="logo"><img src="img/logo.png" alt=""></div>
           <div class="floor"></div>
           <div class="reflection"></div>
         </div>
@@ -423,18 +424,18 @@
   </footer>
 
   <script>
-    // Anello orbitale: stessa ellisse dell'anello nel logo (centro 75,76, inclinazione -13°),
+    // Anello orbitale: stessa ellisse dell'anello nel logo (centro 75,75, inclinazione -13°),
     // divisa in metà dietro (sotto l'immagine) e metà davanti (sopra).
-    const E = 'pathLength="100" cx="75" cy="76" rx="55" ry="12.5"';
+    const E = 'pathLength="100" cx="75" cy="75" rx="54" ry="13"';
     const comets = `
-      <ellipse class="ring-trace" cx="75" cy="76" rx="55" ry="12.5"/>
+      <ellipse class="ring-trace" cx="75" cy="75" rx="54" ry="13"/>
       <g class="comet-glow">
         <ellipse class="comet comet-trail" ${E}/><ellipse class="comet comet-tail" ${E}/>
         <ellipse class="comet comet-trail comet-b" ${E}/><ellipse class="comet comet-tail comet-b" ${E}/>
       </g>
       <ellipse class="comet comet-head" ${E}/><ellipse class="comet comet-head comet-b" ${E}/>`;
     const orbit = (side) => `<svg class="orbit ${side}" viewBox="0 0 150 150" aria-hidden="true">
-      <g transform="rotate(-13 75 76)"><g clip-path="url(#ring${side === 'back' ? 'Back' : 'Front'})">${comets}</g></g></svg>`;
+      <g transform="rotate(-13 75 75)"><g clip-path="url(#ring${side === 'back' ? 'Back' : 'Front'})">${comets}</g></g></svg>`;
     document.querySelectorAll('.stage').forEach((stage) => {
       const logo = stage.querySelector('.logo');
       logo.insertAdjacentHTML('afterbegin', orbit('back'));

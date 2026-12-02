@@ -76,6 +76,8 @@
     .btn:hover { box-shadow: 0 0 0 6px rgba(255,255,255,.08); }
     .btn-line { background: transparent; color: var(--luce); border: 1px solid #3a3a3a; }
     .btn-line:hover { border-color: var(--luce); box-shadow: none; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .pay-note { margin: 18px auto 0; max-width: 26rem; color: var(--grafite); font-size: var(--t-sm); }
 
     /* ---------- Hero ---------- */
     .hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 110px 0 72px; overflow: hidden; text-align: center; }
@@ -411,7 +413,11 @@
         </div>
         <h2>Hai un’idea? Mandacela</h2>
         <p class="intro">Una foto o due righe di descrizione bastano per partire. Ti rispondiamo noi, direttamente.</p>
-        <a class="btn" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Scrivici su Instagram</a>
+        <div class="cta-row">
+          <a class="btn" href="https://www.instagram.com/nebula3dlab/" target="_blank" rel="noopener">Scrivici su Instagram</a>
+          <a class="btn btn-line" href="https://buy.stripe.com/test_4gM8wQ9Bz2oFaBQ3F0fUQ00" target="_blank" rel="noopener">Paga l’acconto</a>
+        </div>
+        <p class="pay-note">Già d’accordo sul progetto? Lascia l’acconto con carta, Apple Pay o Google Pay. Viene scalato dal totale.</p>
       </div>
     </section>
   </main>

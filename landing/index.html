@@ -157,6 +157,35 @@
     .machine { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(24px, 6vw, 96px); padding-block: 48px; }
     .machine + .machine { border-top: 1px solid var(--linea); }
     .machine:nth-child(even) .art { order: 2; }
+    /* Foto della macchina "in penombra", come un'auto al buio:
+       scura, luce solo sui bordi in alto, un fascio dall'alto a sinistra,
+       il pezzo stampato acceso come i fari, riflesso sul pavimento. */
+    .photo { position: relative; }
+    .shot { position: relative; width: min(100%, 460px); margin: 0 auto; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot-base {
+      filter: brightness(.36) contrast(1.35) saturate(.8)
+              drop-shadow(0 -1px 0 rgba(255,255,255,.55)) drop-shadow(0 0 1px rgba(255,255,255,.3));
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0,0,0,.4) 100%);
+      mask-image: linear-gradient(to bottom, #000 62%, rgba(0,0,0,.4) 100%);
+    }
+    .shot-rim, .shot-glow { position: absolute; inset: 0; }
+    .shot-rim {
+      filter: brightness(.95) contrast(1.15);
+      -webkit-mask-image: radial-gradient(70% 45% at 22% 4%, rgba(0,0,0,.9), transparent 70%);
+      mask-image: radial-gradient(70% 45% at 22% 4%, rgba(0,0,0,.9), transparent 70%);
+    }
+    .shot-glow {
+      filter: brightness(1.05) saturate(1.2) drop-shadow(0 0 14px rgba(232,116,59,.35));
+      -webkit-mask-image: radial-gradient(10% 17% at 80.5% 79%, #000 60%, transparent 100%);
+      mask-image: radial-gradient(10% 17% at 80.5% 79%, #000 60%, transparent 100%);
+    }
+    .shot-floor { height: 1px; margin: -6px auto 0; width: min(100%, 560px); background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); position: relative; z-index: 1; }
+    .shot-reflection { transform: scaleY(-1); margin-top: 0; opacity: .22; filter: blur(1.2px); pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, #000, transparent 38%);
+      mask-image: linear-gradient(to top, #000, transparent 38%);
+      height: clamp(70px, 20vw, 150px); overflow: hidden; display: flex; align-items: flex-end; }
+    .shot-reflection img { -webkit-mask-image: none; mask-image: none; }
     .machine svg { width: 100%; height: auto; display: block; overflow: visible; }
     .machine .maker { color: var(--grafite); font-size: var(--t-sm); }
     .machine h3 { font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variation-settings: "wdth" 125; margin: 6px 0 22px; }
@@ -288,35 +317,16 @@
 
         <div class="lab-list">
           <article class="machine">
-            <div class="art">
-              <svg viewBox="0 0 400 320" role="img" aria-label="Disegno della Snapmaker U1">
-                <g id="u1">
-                  <rect class="body" x="110" y="40" width="180" height="170" rx="8"/>
-                  <g filter="url(#bloom)">
-                    <rect class="rim" x="110" y="40" width="180" height="170" rx="8"/>
-                    <path class="rim" d="M122 62 H278"/>
-                    <path class="rim" d="M122 62 V196 M278 62 V196"/>
-                    <rect class="rim" x="132" y="70" width="22" height="18" rx="3"/>
-                    <rect class="rim" x="162" y="70" width="22" height="18" rx="3"/>
-                    <rect class="rim" x="216" y="70" width="22" height="18" rx="3"/>
-                    <rect class="rim" x="246" y="70" width="22" height="18" rx="3"/>
-                    <path class="rim" d="M122 112 H278"/>
-                    <rect class="rim" x="188" y="104" width="26" height="24" rx="3"/>
-                    <path class="rim" d="M201 128 v6"/>
-                    <path class="rim" d="M176 186 h50 M180 180 h42 M184 174 h34 M188 168 h26"/>
-                    <path class="rim" d="M132 192 H268"/>
-                  </g>
-                  <g filter="url(#lampGlow)">
-                    <circle class="lamp-c" cx="201" cy="136" r="2.2"/>
-                    <rect class="lamp-c" x="137" y="83" width="12" height="1.6" rx=".8"/>
-                    <rect class="lamp-v" x="167" y="83" width="12" height="1.6" rx=".8"/>
-                    <rect class="lamp-w" x="221" y="83" width="12" height="1.6" rx=".8"/>
-                    <rect class="lamp-c" x="251" y="83" width="12" height="1.6" rx=".8"/>
-                  </g>
-                </g>
-                <line x1="20" y1="211" x2="380" y2="211" stroke="url(#floorGrad)"/>
-                <use href="#u1" transform="translate(0 422) scale(1 -1)" mask="url(#reflMask)" opacity=".5"/>
-              </svg>
+            <div class="art photo">
+              <div class="shot">
+                <img class="shot-base" src="img/u1.png" alt="Snapmaker U1 con quattro teste e un pezzo multicolore stampato" width="883" height="807" loading="lazy">
+                <img class="shot-rim" src="img/u1.png" alt="" aria-hidden="true" loading="lazy">
+                <img class="shot-glow" src="img/u1.png" alt="" aria-hidden="true" loading="lazy">
+              </div>
+              <div class="shot-floor" aria-hidden="true"></div>
+              <div class="shot shot-reflection" aria-hidden="true">
+                <img class="shot-base" src="img/u1.png" alt="" loading="lazy">
+              </div>
             </div>
             <div>
               <span class="maker">Snapmaker</span>
